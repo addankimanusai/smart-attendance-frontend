@@ -1,7 +1,9 @@
 import axios from 'axios';
 
 const API = axios.create({
-  baseURL: '/api',
+  baseURL: import.meta.env.PROD
+    ? 'https://smart-attendance-backend-2907.onrender.com/api'
+    : '/api',
 });
 
 // Add JWT token to every request
