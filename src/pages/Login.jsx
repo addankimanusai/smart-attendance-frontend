@@ -31,7 +31,7 @@ export default function Login() {
   return (
     <div className="auth-bg flex min-h-screen">
       {/* Left Panel - Branding */}
-      <div className="hidden lg:flex lg:w-[480px] xl:w-[540px] flex-col justify-between p-12 bg-[var(--accent)] relative overflow-hidden">
+      <div className="auth-brand-panel hidden lg:flex lg:w-[480px] xl:w-[540px] flex-col justify-between p-12 bg-[var(--accent)] relative overflow-hidden">
         <div className="relative z-10">
           <div className="flex items-center gap-3 mb-16">
             <div className="w-10 h-10 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center">
@@ -74,7 +74,7 @@ export default function Login() {
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.25 }}
-          className="w-full max-w-[400px]"
+          className="auth-form-panel w-full max-w-[430px]"
         >
           <div className="mb-8">
             <h1 className="text-2xl font-bold text-[var(--text-primary)] tracking-tight mb-2">Welcome back</h1>

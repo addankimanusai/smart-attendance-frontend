@@ -40,12 +40,12 @@ export default function Layout() {
       <Sidebar />
       <main className="flex-1 min-h-screen overflow-x-hidden">
         {/* Top Header Bar */}
-        <header className="sticky top-0 z-20 border-b border-[var(--border-color)] bg-[var(--bg-secondary)]">
-          <div className="max-w-[1400px] mx-auto flex items-center justify-between h-14 px-4 lg:px-8">
+        <header className="sticky top-0 z-20 border-b border-[var(--border-color)] bg-[var(--bg-secondary)]/90 backdrop-blur-xl">
+          <div className="max-w-[1440px] mx-auto flex items-center justify-between h-16 px-4 lg:px-8">
             <div className="flex items-center gap-3">
               {/* Mobile spacer for hamburger */}
               <div className="lg:hidden w-10" />
-              <nav className="flex items-center gap-1.5 text-sm ml-1 lg:ml-4">
+              <nav className="flex items-center gap-1.5 text-sm ml-1 lg:ml-4" aria-label={`${pageTitle} breadcrumb`}>
                 {breadcrumbs.map((crumb, i) => (
                   <span key={i} className="flex items-center gap-1.5">
                     {i > 0 && (
@@ -61,8 +61,8 @@ export default function Layout() {
               </nav>
             </div>
             <div className="flex items-center gap-3">
-              <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[var(--bg-tertiary)] border border-[var(--border-color)]">
-                <div className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+              <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-[var(--bg-tertiary)] border border-[var(--border-color)]">
+                <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 shadow-[0_0_0_3px_rgba(16,185,129,.12)]" />
                 <span className="text-xs font-medium text-[var(--text-secondary)]">
                   {new Date().toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}
                 </span>
@@ -81,8 +81,8 @@ export default function Layout() {
         </header>
 
         {/* Page Content */}
-        <div className="p-4 pt-6 lg:p-8 lg:pt-8">
-          <div className="max-w-[1400px] mx-auto">
+        <div className="p-4 pt-6 lg:p-8 lg:pt-9">
+          <div className="max-w-[1440px] mx-auto">
             <AnimatePresence mode="wait">
               <motion.div
                 key={location.pathname}

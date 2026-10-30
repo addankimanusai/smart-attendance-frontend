@@ -31,9 +31,10 @@ export default function StatsCard({ title, value, subtitle, icon: Icon, colorNam
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.3, delay, ease: 'easeOut' }}
-      className="card group cursor-default h-full"
+      className="card group cursor-default h-full before:absolute before:left-0 before:top-0 before:h-1 before:w-full before:opacity-0 before:transition-opacity hover:before:opacity-100"
+      style={{ '--stat-accent': colors.accent, '--tw-before-bg-opacity': 1 }}
     >
-      <div className="p-5 h-full flex flex-col justify-between">
+      <div className="p-5 h-full flex flex-col justify-between border-t-4 border-transparent" style={{ borderTopColor: `${colors.accent}22` }}>
         <div className="flex items-start justify-between mb-4">
           <div className="min-w-0 flex-1">
             <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)] mb-2">

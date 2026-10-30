@@ -170,7 +170,7 @@ export default function Sidebar() {
         initial={false}
         animate={{ width: collapsed ? 68 : 256 }}
         transition={{ duration: 0.2, ease: [0.25, 0.1, 0.25, 1.0] }}
-        className="hidden lg:flex flex-col fixed left-0 top-0 h-screen z-30 bg-[var(--sidebar-bg)] border-r border-[var(--sidebar-border)]"
+        className="app-sidebar hidden lg:flex flex-col fixed left-0 top-0 h-screen z-30 bg-[var(--sidebar-bg)] border-r border-[var(--sidebar-border)]"
       >
         {sidebarContent}
 
@@ -215,7 +215,7 @@ export default function Sidebar() {
               animate={{ x: 0 }}
               exit={{ x: '-100%' }}
               transition={{ type: 'spring', damping: 30, stiffness: 350 }}
-              className="lg:hidden fixed left-0 top-0 h-screen w-[256px] z-50 bg-[var(--sidebar-bg)] border-r border-[var(--sidebar-border)] shadow-xl"
+              className="app-sidebar lg:hidden fixed left-0 top-0 h-screen w-[256px] z-50 bg-[var(--sidebar-bg)] border-r border-[var(--sidebar-border)] shadow-xl"
             >
               <button
                 onClick={() => setMobileOpen(false)}
