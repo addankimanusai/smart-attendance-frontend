@@ -33,8 +33,8 @@ export default function Signup() {
       toast.error('Passwords do not match');
       return;
     }
-    if (password.length < 6) {
-      toast.error('Password must be at least 6 characters');
+    if (!/(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9])/.test(password) || password.length < 8) {
+      toast.error('Use 8+ characters with uppercase, lowercase, a number, and a symbol');
       return;
     }
 
@@ -194,6 +194,8 @@ export default function Signup() {
                   placeholder="John Doe"
                   className={inputClass}
                   required
+                  maxLength={80}
+                  autoComplete="name"
                 />
               </div>
             </div>
@@ -211,6 +213,8 @@ export default function Signup() {
                   placeholder="you@example.com"
                   className={inputClass}
                   required
+                  maxLength={254}
+                  autoComplete="email"
                 />
               </div>
             </div>
@@ -255,6 +259,8 @@ export default function Signup() {
                       placeholder="CO2024001"
                       className={inputClass}
                       required={role === 'student'}
+                      maxLength={30}
+                      autoComplete="off"
                     />
                   </div>
                 </div>
@@ -288,19 +294,24 @@ export default function Signup() {
                   type={showPassword ? 'text' : 'password'}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Min 6 characters"
+                  placeholder="Create a strong password"
                   className="modern-input w-full pl-10 pr-10 py-2.5"
                   required
-                  minLength={6}
+                  minLength={8}
+                  maxLength={72}
+                  autoComplete="new-password"
+                  aria-describedby="password-requirements"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
                   className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors"
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
                 >
                   {showPassword ? <HiEyeOff className="w-[18px] h-[18px]" /> : <HiEye className="w-[18px] h-[18px]" />}
                 </button>
               </div>
+              <p id="password-requirements" className="form-hint">8+ characters, with uppercase, lowercase, number, and symbol.</p>
             </div>
 
             {/* Confirm Password */}
@@ -316,6 +327,9 @@ export default function Signup() {
                   placeholder="Re-enter password"
                   className={inputClass}
                   required
+                  minLength={8}
+                  maxLength={72}
+                  autoComplete="new-password"
                 />
               </div>
             </div>

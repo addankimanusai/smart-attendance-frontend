@@ -97,6 +97,8 @@ export default function Login() {
                   placeholder="name@example.com"
                   className="modern-input w-full pl-10 py-2.5"
                   required
+                  maxLength={254}
+                  autoComplete="email"
                 />
               </div>
             </div>
@@ -117,11 +119,14 @@ export default function Login() {
                   placeholder="Enter your password"
                   className="modern-input w-full pl-10 pr-10 py-2.5"
                   required
+                  maxLength={72}
+                  autoComplete="current-password"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
                   className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors"
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
                 >
                   {showPassword ? <HiEyeOff className="w-[18px] h-[18px]" /> : <HiEye className="w-[18px] h-[18px]" />}
                 </button>

@@ -8,33 +8,35 @@ export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  // Load user from localStorage on mount
+  // Restore only a short-lived browser session, then verify it with the API.
   useEffect(() => {
-    try {
-      const savedUser = localStorage.getItem('user');
-      const token = localStorage.getItem('token');
-      if (savedUser && token) {
-        setUser(JSON.parse(savedUser));
+    const restoreSession = async () => {
+      try {
+        const token = sessionStorage.getItem('token');
+        if (!token) return;
+        const { data } = await API.get('/auth/me');
+        sessionStorage.setItem('user', JSON.stringify(data));
+        setUser(data);
+      } catch (error) {
+        sessionStorage.removeItem('token');
+        sessionStorage.removeItem('user');
+      } finally {
+        setLoading(false);
       }
-    } catch (e) {
-      console.error('Failed to parse user from localStorage:', e);
-      localStorage.removeItem('user');
-      localStorage.removeItem('token');
-    } finally {
-      setLoading(false);
-    }
+    };
+    restoreSession();
   }, []);
 
   const login = async (email, password) => {
     try {
       const { data } = await API.post('/auth/login', { email, password });
-      localStorage.setItem('token', data.token);
-      localStorage.setItem('user', JSON.stringify(data));
+      sessionStorage.setItem('token', data.token);
+      sessionStorage.setItem('user', JSON.stringify(data));
       setUser(data);
       toast.success(`Welcome back, ${data.name}!`);
       return data;
     } catch (error) {
-      const msg = error.response?.data?.message || 'Login failed';
+      const msg = error.response?.data?.errors?.[0]?.message || error.response?.data?.message || 'Login failed';
       toast.error(msg);
       throw error;
     }
@@ -47,15 +49,15 @@ export function AuthProvider({ children }) {
       toast.success(data.message || 'Account created successfully!');
       return data;
     } catch (error) {
-      const msg = error.response?.data?.message || 'Registration failed';
+      const msg = error.response?.data?.errors?.[0]?.message || error.response?.data?.message || 'Registration failed';
       toast.error(msg);
       throw error;
     }
   };
 
   const logout = () => {
-    localStorage.removeItem('token');
-    localStorage.removeItem('user');
+    sessionStorage.removeItem('token');
+    sessionStorage.removeItem('user');
     setUser(null);
     toast.success('Logged out successfully');
   };
